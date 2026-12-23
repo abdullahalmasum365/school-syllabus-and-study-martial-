@@ -47,6 +47,7 @@ function classifyFile(fileName, relPath) {
   if (lower.includes('ct 1') || lower.includes('ct1') || lower.includes('class test 1')) examType = 'Class Test 1';
   else if (lower.includes('ct 2') || lower.includes('ct2') || lower.includes('class test 2')) examType = 'Class Test 2';
   else if (lower.includes('ca1') || lower.includes('ca 1')) examType = 'CA 1 Exam';
+  else if (lower.includes('sa1') || lower.includes('sa-1') || lower.includes('semestral')) examType = 'SA 1 Exam';
 
   if (isQuestionPaper || examType) {
     category = 'exam';
@@ -2911,19 +2912,21 @@ for (const cfg of classConfigs) {
   const allSourceFiles = [];
   for (const folderName of cfg.folders) {
     const fullFolderPath = path.join(rootDir, folderName);
-    allSourceFiles.push(...getFilesRecursively(fullFolderPath));
+    if (fs.existsSync(fullFolderPath)) {
+      allSourceFiles.push(...getFilesRecursively(fullFolderPath));
+    }
   }
 
-  const fileItems = [];
+  const sourceRelMap = new Map();
   for (const src of allSourceFiles) {
     const basename = path.basename(src);
-    const ext = path.extname(src).toLowerCase();
     const stats = fs.statSync(src);
     const size = stats.size;
     const relPath = path.relative(rootDir, src);
 
     const safeName = sanitizeFilename(basename);
     const destPath = path.join(classDestDir, safeName);
+    sourceRelMap.set(safeName, { origName: basename, relPath: relPath.replace(/\\/g, '/') });
 
     let needCopy = true;
     if (fs.existsSync(destPath)) {
@@ -2941,12 +2944,26 @@ for (const cfg of classConfigs) {
         console.warn(`Could not copy ${basename}: ${err.message}`);
       }
     }
+  }
 
-    const { category, badge, term, isAnswerKey, examType } = classifyFile(basename, relPath);
+  // Index all files inside downloads/<classId> so sync.js also works standalone on cloned repos
+  const fileItems = [];
+  const destEntries = fs.readdirSync(classDestDir, { withFileTypes: true });
+  for (const entry of destEntries) {
+    if (!entry.isFile()) continue;
+    const safeName = entry.name;
+    const destPath = path.join(classDestDir, safeName);
+    const ext = path.extname(safeName).toLowerCase();
+    const size = fs.statSync(destPath).size;
+    const meta = sourceRelMap.get(safeName);
+    const displayName = meta ? meta.origName : safeName;
+    const relPath = meta ? meta.relPath : `downloads/${cfg.id}/${safeName}`;
+
+    const { category, badge, term, isAnswerKey, examType } = classifyFile(displayName, relPath);
 
     fileItems.push({
       id: `${cfg.id}_${safeName}`,
-      name: basename,
+      name: displayName,
       safeName: safeName,
       ext: ext,
       sizeBytes: size,
@@ -2957,7 +2974,7 @@ for (const cfg of classConfigs) {
       isAnswerKey: isAnswerKey,
       examType: examType,
       url: `downloads/${cfg.id}/${safeName}`,
-      sourceRelPath: relPath.replace(/\\/g, '/')
+      sourceRelPath: relPath
     });
   }
 

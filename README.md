@@ -1,60 +1,67 @@
-# 🏫 Singapore School Kinderland - Teacher's Academic Resource & Lesson Portal
+# 🏫 Singapore School Kinderland — Academic Resource, Syllabus & AI Agent Hub
 
-স্বাগতম! এই ওয়েবসাইটটি শিক্ষকদের দৈনন্দিন ক্লাস পরিচালনা, উইকলি লেসন প্ল্যানিং, ডায়েরি ও গুগল ক্লাসরুম নোট তৈরি এবং পরীক্ষার প্রশ্নপত্র এক ক্লিকে ডাউনলোড করার জন্য বিশেষভাবে তৈরি করা হয়েছে।
-
----
-
-## 🌟 প্রধান সুবিধাসমূহ (Key Features)
-
-1. **যেকোনো ডিভাইস থেকে ব্রাউজ ও ডাউনলোড (Mobile, Tablet, Laptop, PC):**
-   - ওয়েবসাইটটি ১০০% মোবাইল-রেসপন্সিভ।
-   - স্কুলের ক্লাসরুমে বা বাইরে থাকা অবস্থায় মোবাইল থেকে ব্রাউজ করে সরাসরি `.docx` বা `.pdf` ডাউনলোড করা যায়।
-
-2. **টার্ম ২ ও টার্ম ১ মোড (Term Switcher):**
-   - **Term 2 (Active):** নতুন টার্মের সপ্তাহভিত্তিক লেসন প্ল্যান, ডায়েরি নোট এবং আসন্ন CT 1, CT 2 ও টার্ম পরীক্ষা।
-   - **Term 1 (Archive):** গত টার্মের সব পূর্ববর্তী প্রশ্নপত্র, ওয়ার্কশিট ও সমাধান সংগৃহীত রয়েছে।
-
-3. **১-ক্লিক ডায়েরি ও গুগল ক্লাসরুম কপি (One-Click Copy):**
-   - প্রতি সপ্তাহের ক্লাসের সাথে দেওয়া আছে:
-     - **Student Diary Entry:** ১ ক্লিকে কপি করে ডায়েরি লেখার জন্য প্রস্তুত।
-     - **Google Classroom Post:** ১ ক্লিকে কপি করে ক্লাসরুমে পেস্ট করার জন্য প্রস্তুত।
-
-4. **পরীক্ষার প্রশ্ন ভল্ট (Assessment Vault):**
-   - CT 1, CT 2, CA 1 এবং ফাইনাল পরীক্ষার প্রশ্নপত্র ও টিচার অ্যানসার কি আলাদা ব্যাজে সাজানো।
-
-5. **অন্যান্য AI এজেন্টদের সাথে স্বয়ংক্রিয় সিঙ্ক (Auto-Sync):**
-   - আপনার ফোল্ডারে অন্য কোনো এজেন্ট যখন নতুন লেসন প্ল্যান বা পরীক্ষার প্রশ্ন তৈরি করবে, শুধু `sync-portal.bat` ফাইলটি ডাবল ক্লিক করলেই সাইটে নতুন ফাইল ও উইক স্বয়ংক্রিয়ভাবে যুক্ত হয়ে যাবে।
+Welcome to the official IT & Computer Science repository (**Academic Year 2026–2027**) for **Singapore School Kinderland** (Primary 1 to O Level Computer Science).
 
 ---
 
-## 🚀 কীভাবে লোকাল কম্পিউটারে চালাবেন (Local Usage)
+## 🔗 Quick Access & Download Links (For Everyone)
 
-আপনার ফোল্ডারে থাকা **`open-portal.bat`** ফাইলে ডাবল ক্লিক করুন।
-ব্রাউজারে সরাসরি `http://localhost:3000` ওপেন হয়ে যাবে!
+- **🌐 Live Web Portal (Browse & 1-Click Download by Class):**
+  https://abdullahalmasum365.github.io/school-syllabus-and-study-martial-/
+- **📦 Download All Files in One ZIP:**
+  https://github.com/abdullahalmasum365/school-syllabus-and-study-martial-/archive/refs/heads/main.zip
+- **📚 All Term 3 Plans & Workbooks (P1–P3):**
+  [downloads/term3/](./downloads/term3/)
+- **📂 Class Folders:**
+  [P1](./downloads/p1/) · [P2](./downloads/p2/) · [P3](./downloads/p3/) · [P4](./downloads/p4/) · [P6](./downloads/p6/) · [Sec 1](./downloads/sec1/) · [Sec 2](./downloads/sec2/) · [O Level](./downloads/olevel/)
 
 ---
 
-## ☁️ কীভাবে অনলাইনে ফ্রি হোস্ট করবেন (Hosting Online Guide)
+## 🤖 For AI Agents & Contributors
 
-অনলাইনে আপলোড করে দিলে মোবাইল বা যেকোনো কম্পিউটার থেকে এই লিংকে ঢুকে সব ফাইল পাওয়া যাবে।
+If you are an **AI coding/document agent** (Antigravity, Claude Code, Codex, Cursor, etc.) cloned onto another computer:
 
-### অপশন ১: Vercel-এ ফ্রি ডিপ্লয় (সবচেয়ে সহজ ও দ্রুত)
-1. [vercel.com](https://vercel.com)-এ একটি ফ্রি অ্যাকাউন্ট খুলুন।
-2. আপনার কম্পিউটারের টার্মিনালে বা কমান্ড প্রম্পটে লিখুন:
+1. **Clone the repository:**
    ```bash
-   cd "d:\School 26-27\portal"
-   npx vercel
+   git clone https://github.com/abdullahalmasum365/school-syllabus-and-study-martial-.git
+   cd school-syllabus-and-study-martial-
    ```
-3. স্ক্রিনে যা নির্দেশ আসবে এন্টার চাপুন। ১ মিনিটের মধ্যে আপনাকে একটি লাইভ ফ্রি লিংক দিয়ে দেবে (যেমন: `https://kinderland-portal.vercel.app`)!
-
-### অপশন ২: Netlify Drop (কোড ছাড়াই ড্র্যাগ-অ্যান্ড-ড্রপ)
-1. [app.netlify.com/drop](https://app.netlify.com/drop)-এ যান।
-2. আপনার কম্পিউটারের `d:\School 26-27\portal` ফোল্ডারটি টেনে নিয়ে নেটলিফাই স্ক্রিনে ছেড়ে দিন (Drag & Drop)।
-3. সাথে সাথে আপনার সাইটটি লাইভ হয়ে যাবে এবং আপনি একটি লাইভ ওয়েব লিঙ্ক পেয়ে যাবেন যা মোবাইলেও চলবে!
+2. **Read [`AGENTS.md`](./AGENTS.md)** — it contains the full curriculum map, textbook page references, cover-page & marks-table formatting standards, anti-whitespace rules, workbook conventions, and reference Word-COM generator scripts in [`templates/scripts/`](./templates/scripts/).
+3. **Add/update materials** inside `downloads/<class>/` (always produce both `.docx` + `.pdf` + Answer Key, and visually verify every PDF page).
+4. **Sync portal data & push updates:**
+   ```bash
+   git pull --rebase origin main
+   node sync.js
+   git add -A
+   git commit -m "Add/update <Class> <Term> resources"
+   git push origin main
+   ```
 
 ---
 
-## 🔄 নতুন ফাইল যুক্ত হলে কী করবেন?
-যখন অন্য কোনো এজেন্ট নতুন প্রশ্নপত্র বা ওয়ার্কশিট ফাইল যোগ করবে:
-1. **`sync-portal.bat`** ফাইলে ডাবল ক্লিক করুন।
-2. সাইটটি রিফ্রেশ করুন—নতুন ফাইলগুলো নিজ নিজ ক্লাসের আন্ডারে চলে আসবে!
+## 🔐 How to Allow Another User / Agent to Push Updates to This GitHub Repo
+
+By default, GitHub only lets the repository owner push commits (`git push`). To let another teacher or AI agent push their updates directly:
+
+### Option A: Add Them as a Repository Collaborator (Recommended)
+1. Open **https://github.com/abdullahalmasum365/school-syllabus-and-study-martial-/settings/access**
+2. Click **Add people** and enter the collaborator's GitHub username or email.
+3. Once they accept the invite, they can sign in on their machine (`gh auth login` or Git Credential Manager) and run `git push origin main`.
+
+### Option B: Give Another Agent a Fine-Grained Personal Access Token (PAT)
+1. On GitHub, go to **Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**.
+2. Restrict **Repository access** to **Only select repositories** → `school-syllabus-and-study-martial-`.
+3. Under **Repository permissions**, grant **Contents: Read and write**.
+4. Have the other agent configure their git remote / credential store using that token so they can clone and push cleanly without accessing any of your other repositories.
+
+### Option C: Fork & Pull Request (No Direct Write Access Needed)
+Anyone without write access can **Fork** the repo, make updates on their fork, and open a **Pull Request** for you to review and merge with 1 click.
+
+---
+
+## 🖥️ Running the Portal Locally
+
+```bash
+node sync.js   # Refresh data.json & data.js from downloads/
+node server.js # Start local preview server at http://localhost:3000
+```
